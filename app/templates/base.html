@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chillycholla Cycling{% block title %}{% endblock %}</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="/static/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/static/icon-192.png">
+  <link rel="apple-touch-icon" href="/static/apple-touch-icon.png">
+  <link rel="manifest" href="/static/site.webmanifest">
+  <meta name="theme-color" content="#58855f">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/styles.css">
+  {% block head %}{% endblock %}
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <img class="brand-mark" src="/static/icon-192.png" alt="Chillycholla Cycling badge" width="40" height="40">
+        <div class="brand-text">
+          <span class="brand-name">Chillycholla</span>
+          <span class="brand-sub">Cycling</span>
+        </div>
+      </div>
+      <nav class="nav">
+        <a href="/" class="nav-item {% if active=='dashboard' %}is-active{% endif %}">
+          <svg viewBox="0 0 24 24" class="nav-ico"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="11" width="7" height="10" rx="1"/><rect x="3" y="15" width="7" height="6" rx="1"/></svg>Dashboard</a>
+        <a href="/heatmap" class="nav-item {% if active=='heatmap' %}is-active{% endif %}">
+          <svg viewBox="0 0 24 24" class="nav-ico"><path d="M9 3 4 5v16l5-2 6 2 5-2V3l-5 2-6-2Z"/><path d="M9 3v16M15 5v16"/></svg>Heatmap</a>
+        <a href="/journal" class="nav-item {% if active=='journal' %}is-active{% endif %}">
+          <svg viewBox="0 0 24 24" class="nav-ico"><path d="M5 4h11l3 3v13H5Z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>Journal</a>
+        <a href="/settings" class="nav-item {% if active=='settings' %}is-active{% endif %}">
+          <svg viewBox="0 0 24 24" class="nav-ico"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>Settings</a>
+      </nav>
+      <div class="sidebar-foot">
+        <span class="conn-dot {% if connected %}is-on{% endif %}"></span>
+        <span>{% if connected %}Strava linked{% else %}Not linked{% endif %}</span>
+      </div>
+    </aside>
+
+    <main class="main">
+      {% block watermark %}{% endblock %}
+      <header class="topbar">
+        <div class="topbar-title">{% block heading %}Dashboard{% endblock %}</div>
+        <div class="topbar-actions">{% block actions %}{% endblock %}</div>
+      </header>
+      <div class="content">
+        {% block content %}{% endblock %}
+      </div>
+    </main>
+  </div>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

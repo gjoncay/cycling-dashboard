@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block heading %}Settings{% endblock %}
+
+{% block content %}
+  {% if request.query_params.get('auth') == 'ok' %}
+    <div class="banner ok">Strava connected. Hit <strong>Sync rides</strong> below to pull your activities.</div>
+  {% elif request.query_params.get('auth') == 'denied' %}
+    <div class="banner">Authorization was cancelled. No access was granted.</div>
+  {% elif request.query_params.get('auth') == 'failed' %}
+    <div class="banner">Token exchange failed — double-check the Client ID / Secret in <code>.env</code>.</div>
+  {% endif %}
+
+  {% if not configured %}
+  <div class="steps">
+    <h3>Connect Strava — one-time setup</h3>
+    <p>The app can't see your Client ID / Secret yet. Add them, then restart:</p>
+    <ol>
+      <li>At <code>strava.com/settings/api</code>, set <strong>Authorization Callback Domain</strong> to <code>{{ callback_domain }}</code>.</li>
+      <li>Paste your Client ID and Secret into the project's <code>.env</code> file.</li>
+      <li>Run <code>docker compose up -d</code> to reload, then refresh this page.</li>
+    </ol>
+  </div>
+  {% else %}
+  <div class="steps">
+    <h3>Strava Connection</h3>
+    {% if connected %}
+      <p><span class="conn-dot is-on" style="display:inline-block;"></span> Your account is linked.</p>
+      <div style="display:flex; gap:10px; margin-top:14px; flex-wrap:wrap;">
+        <button class="btn btn-primary" id="sync-btn">Sync new rides</button>
+        <button class="btn" id="resync-btn">Full re-sync</button>
+        <a class="btn" href="/auth/login">Re-authorize</a>
+      </div>
+      <p style="margin-top:14px; color:#8a8072; font-size:13.5px;" id="sync-status">
+        <span id="act-count">—</span> activities stored.
+      </p>
+    {% else %}
+      <p>Credentials are loaded. Authorize the app to read your activities:</p>
+      <a class="btn btn-accent" href="/auth/login" style="margin-top:10px; display:inline-block;">Connect with Strava</a>
+      <p style="margin-top:14px; color:#8a8072; font-size:13px;">Scope requested: read activities (incl. private). Tokens are stored locally in your SQLite DB only.</p>
+    {% endif %}
+  </div>
+
+  <div class="steps" style="margin-top:18px;">
+    <h3>About this app</h3>
+    <p style="color:#6f665a; line-height:1.7;">Chillycholla Cycling syncs your Strava rides into a local database, renders them as glowing route paths on a dark map, and lets you keep a mechanical + qualitative journal per ride. All data stays on your machine.</p>
+  </div>
+  {% endif %}
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/js/settings.js"></script>
+{% endblock %}

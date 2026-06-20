@@ -1,0 +1,10 @@
+.env
+.claude/settings.local.json
+__pycache__/
+*.pyc
+*.db
+*.db-wal
+*.db-shm
+.DS_Store
+/chillycholla_app_icon.png
+/tentative_visual_template.png

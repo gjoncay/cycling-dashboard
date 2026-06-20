@@ -1,0 +1,37 @@
+# Chillycholla Cycling — FastAPI app + Tailscale sidecar.
+# Reachable only at https://cycling.your-tailnet.ts.net (tailnet-only).
+# Full sidecar recipe & gotchas: TAILSCALE_SIDECAR.md
+name: cycling-dashboard
+
+services:
+  # ---- the app -----------------------------------------------------------
+  app:
+    build: .
+    restart: unless-stopped
+    environment:
+      - APP_URL=${APP_URL:?set APP_URL in .env}
+      - STRAVA_CLIENT_ID=${STRAVA_CLIENT_ID:?set STRAVA_CLIENT_ID in .env}
+      - STRAVA_CLIENT_SECRET=${STRAVA_CLIENT_SECRET:?set STRAVA_CLIENT_SECRET in .env}
+      - DB_PATH=/data/cycling.db
+    volumes:
+      - cyclingdata:/data
+    # No `ports:` — Tailscale is the only ingress.
+
+  # ---- Tailscale sidecar: https://cycling.your-tailnet.ts.net ---------
+  app-ts:
+    image: tailscale/tailscale:latest
+    restart: unless-stopped
+    network_mode: service:app          # shares app's netns -> proxy 127.0.0.1:8000
+    environment:
+      - TS_AUTHKEY=${TS_AUTHKEY:?set TS_AUTHKEY in .env (see TAILSCALE_SIDECAR.md)}
+      - TS_HOSTNAME=cycling             # becomes the URL subdomain
+      - TS_STATE_DIR=/var/lib/tailscale
+      - TS_USERSPACE=true
+      - TS_SERVE_CONFIG=/config/cycling.json
+    volumes:
+      - cyclingtsdata:/var/lib/tailscale
+      - ./tailscale/cycling.json:/config/cycling.json:ro
+
+volumes:
+  cyclingdata:
+  cyclingtsdata:

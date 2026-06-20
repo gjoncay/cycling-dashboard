@@ -1,0 +1,14 @@
+{
+  "name": "Chillycholla Cycling",
+  "short_name": "Chillycholla",
+  "description": "Personal Strava cycling dashboard, heatmap, and ride journal.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f5efe6",
+  "theme_color": "#58855f",
+  "icons": [
+    { "src": "/static/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/static/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/static/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

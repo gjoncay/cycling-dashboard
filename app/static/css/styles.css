@@ -1,0 +1,254 @@
+/* Chillycholla Cycling — Sonoran desert × PNW forest dashboard
+   Palette is fixed by brief; personality lives in the type + glowing routes. */
+:root {
+  --pine:        #58855f;
+  --pine-deep:   #46704c;
+  --pine-dark:   #3a5d40;
+  --tan:         #e0882f;
+  --tan-soft:    #eaa15a;
+  --sand:        #f5efe6;
+  --sand-line:   #e4dbcd;
+  --char:        #2c2e2c;
+  --char-2:      #343734;
+  --char-line:   #43463f;
+  --ink:         #1d1f1d;
+  --text-light:  #eef1ea;
+  --text-mut:    #9aa39a;
+  --text-dim:    #c9cfc6;
+
+  --r:   14px;
+  --r-sm: 9px;
+  --shadow: 0 1px 2px rgba(29,31,29,.06), 0 8px 24px rgba(29,31,29,.06);
+
+  --f-display: "Space Grotesk", system-ui, sans-serif;
+  --f-body:    "Inter", system-ui, sans-serif;
+  --f-mono:    "Space Mono", ui-monospace, monospace;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body {
+  font-family: var(--f-body);
+  background: var(--sand);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; text-decoration: none; }
+
+/* ----------------------------------------------------------- layout ---- */
+.app { display: grid; grid-template-columns: 232px 1fr; min-height: 100vh; }
+
+.sidebar {
+  background: var(--pine);
+  color: var(--text-light);
+  display: flex;
+  flex-direction: column;
+  padding: 22px 16px;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+}
+.brand { display: flex; align-items: center; gap: 11px; padding: 4px 6px 26px; }
+.brand-mark { width: 40px; height: 40px; border-radius: 50%; flex: none; display: block; object-fit: cover; box-shadow: 0 1px 4px rgba(0,0,0,.18); }
+.brand-text { display: flex; flex-direction: column; line-height: 1; }
+.brand-name { font-family: var(--f-display); font-weight: 700; font-size: 19px; letter-spacing: -.01em; }
+.brand-sub  { font-family: var(--f-display); font-weight: 500; font-size: 13px; color: var(--tan-soft); letter-spacing: .14em; text-transform: uppercase; margin-top: 4px; }
+
+.nav { display: flex; flex-direction: column; gap: 3px; }
+.nav-item {
+  display: flex; align-items: center; gap: 12px;
+  padding: 11px 13px; border-radius: var(--r-sm);
+  font-weight: 500; font-size: 14.5px; color: #dfe7df;
+  transition: background .15s, color .15s;
+}
+.nav-ico { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; opacity: .85; }
+.nav-item:hover { background: rgba(255,255,255,.09); color: #fff; }
+.nav-item.is-active { background: var(--tan); color: #2a1c08; font-weight: 600; }
+.nav-item.is-active .nav-ico { opacity: 1; }
+
+.sidebar-foot { margin-top: auto; display: flex; align-items: center; gap: 9px; font-size: 12.5px; color: #cdd9cd; padding: 6px; }
+.conn-dot { width: 8px; height: 8px; border-radius: 50%; background: #c98b6a; box-shadow: 0 0 0 3px rgba(255,255,255,.07); }
+.conn-dot.is-on { background: #8fe0a0; }
+
+.main { display: flex; flex-direction: column; min-width: 0; }
+
+/* Faint brand badge watermark behind the dashboard grid. */
+.page-watermark {
+  position: fixed;
+  top: 54%;
+  left: calc(50% + 116px);   /* center within the area right of the 232px sidebar */
+  transform: translate(-50%, -50%);
+  width: min(660px, 56vw);
+  aspect-ratio: 1;
+  background: url("/static/icon-watermark.png") center / contain no-repeat;
+  opacity: .12;
+  pointer-events: none;
+  z-index: 0;
+}
+.topbar {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 20px 30px; border-bottom: 1px solid var(--sand-line);
+  position: relative; z-index: 1; background: var(--sand);
+}
+.topbar-title { font-family: var(--f-display); font-weight: 600; font-size: 20px; letter-spacing: -.01em; }
+.topbar-actions { display: flex; gap: 10px; align-items: center; }
+.content { padding: 26px 30px 44px; position: relative; z-index: 1; }
+
+/* ----------------------------------------------------------- controls -- */
+.btn {
+  font-family: var(--f-body); font-weight: 600; font-size: 13.5px;
+  border: 1px solid var(--sand-line); background: #fff; color: var(--ink);
+  padding: 9px 15px; border-radius: var(--r-sm); cursor: pointer;
+  transition: background .15s, border-color .15s, transform .05s;
+}
+.btn:hover { border-color: #cfc4b2; }
+.btn:active { transform: translateY(1px); }
+.btn-primary { background: var(--pine); border-color: var(--pine); color: #fff; }
+.btn-primary:hover { background: var(--pine-deep); border-color: var(--pine-deep); }
+.btn-accent { background: var(--tan); border-color: var(--tan); color: #2a1c08; }
+.btn-accent:hover { background: #cf7c27; border-color: #cf7c27; }
+.btn:disabled { opacity: .55; cursor: not-allowed; }
+
+.toggle { display: inline-flex; background: #ece4d7; border-radius: var(--r-sm); padding: 3px; gap: 2px; }
+.toggle button {
+  border: 0; background: transparent; cursor: pointer;
+  font-family: var(--f-body); font-weight: 600; font-size: 13px; color: #7c7264;
+  padding: 7px 14px; border-radius: 7px; transition: all .15s;
+}
+.toggle button.is-active { background: #fff; color: var(--ink); box-shadow: var(--shadow); }
+.toggle.toggle-sport button.is-active[data-sport="Ride"] { color: var(--pine-deep); }
+.toggle.toggle-sport button.is-active[data-sport="MountainBikeRide"] { color: var(--tan); }
+
+/* ----------------------------------------------------------- cards ----- */
+.grid { display: grid; gap: 18px; }
+.dash-grid { grid-template-columns: repeat(3, 1fr); }
+.section-row { display: grid; grid-template-columns: 1fr 1.45fr; gap: 18px; margin-top: 18px; }
+
+.card {
+  background: var(--char); color: var(--text-light);
+  border: 1px solid var(--char-line); border-radius: var(--r);
+  padding: 20px; box-shadow: var(--shadow);
+}
+.card-light { background: #fff; color: var(--ink); border-color: var(--sand-line); }
+.card-label { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--text-mut); font-weight: 600; }
+
+/* Odometer-style metric readout — the signature numeric treatment. */
+.metric { display: flex; flex-direction: column; gap: 6px; }
+.metric-value { font-family: var(--f-mono); font-weight: 700; font-size: 40px; line-height: 1; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.metric-unit { font-family: var(--f-mono); font-size: 16px; color: var(--text-dim); margin-left: 6px; font-weight: 400; }
+.metric-sub { font-size: 12.5px; color: var(--text-mut); }
+.metric-bar { display: flex; gap: 6px; margin-top: 12px; }
+.metric-bar span { height: 4px; border-radius: 2px; flex: 1; background: var(--char-line); }
+.metric-bar .road { background: var(--pine); }
+.metric-bar .mtb  { background: var(--tan); }
+
+.card-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+.card-title { font-family: var(--f-display); font-weight: 600; font-size: 15px; }
+.legend-inline { display: flex; gap: 14px; font-size: 12px; color: var(--text-mut); }
+.legend-inline i { width: 9px; height: 9px; border-radius: 2px; display: inline-block; margin-right: 5px; vertical-align: middle; }
+.swatch-road { background: var(--pine); }
+.swatch-mtb  { background: var(--tan); }
+
+.chart-wrap { position: relative; height: 200px; }
+
+/* ----------------------------------------------------------- power ----- */
+.power-head { display: flex; align-items: center; justify-content: space-between; margin: 30px 0 4px; gap: 14px; flex-wrap: wrap; }
+.power-grid { grid-template-columns: 1fr 1.35fr; margin-top: 14px; }
+.stat-table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+.stat-table th { text-align: left; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--text-mut); font-weight: 600; padding: 6px 10px 8px; border-bottom: 1px solid var(--char-line); }
+.stat-table th.num { text-align: right; }
+.stat-table td { padding: 11px 10px; border-bottom: 1px solid rgba(255,255,255,.05); color: var(--text-dim); vertical-align: top; }
+.stat-table tr:last-child td { border-bottom: 0; }
+.stat-table .num { font-family: var(--f-mono); color: var(--text-light); font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+.stat-table .big { font-size: 16px; font-weight: 700; }
+.stat-table .muted { color: var(--text-mut); font-size: 12px; }
+.stat-table .ride-name { color: var(--text-light); font-weight: 500; }
+.pwr-tag { font-size: 10px; font-weight: 700; padding: 1px 5px; border-radius: 4px; margin-left: 6px; }
+
+/* ----------------------------------------------------------- heatmap --- */
+.map-shell { border-radius: var(--r); overflow: hidden; border: 1px solid var(--char-line); box-shadow: var(--shadow); }
+#map { height: calc(100vh - 168px); min-height: 460px; background: #e8e6df; }
+.leaflet-container { background: #e8e6df; font-family: var(--f-body); }
+.map-legend {
+  background: rgba(28,30,28,.92); color: var(--text-light);
+  padding: 11px 14px; border-radius: var(--r-sm); border: 1px solid var(--char-line);
+  font-size: 12.5px; line-height: 1.9;
+}
+.map-legend .row { display: flex; align-items: center; gap: 8px; }
+.map-legend i { width: 22px; height: 3px; border-radius: 2px; display: inline-block; }
+.glow-road { background: var(--pine); box-shadow: 0 0 8px 1px rgba(88,133,95,.9); }
+.glow-mtb  { background: var(--tan); box-shadow: 0 0 8px 1px rgba(224,136,47,.9); }
+
+.route-popup h4 { margin: 0 0 6px; font-family: var(--f-display); font-size: 14px; }
+.route-popup .pstat { font-family: var(--f-mono); font-size: 12px; color: #555; }
+.route-popup a { color: var(--pine-deep); font-weight: 600; font-size: 12.5px; }
+
+/* ----------------------------------------------------------- journal --- */
+.journal-grid { grid-template-columns: 340px 1fr; align-items: start; }
+.ride-list { background: #fff; border: 1px solid var(--sand-line); border-radius: var(--r); overflow: hidden; box-shadow: var(--shadow); }
+.ride-list-head { display: grid; grid-template-columns: 1fr auto; padding: 12px 16px; font-size: 11.5px; letter-spacing: .1em; text-transform: uppercase; color: #8a8072; border-bottom: 1px solid var(--sand-line); font-weight: 600; }
+.ride-row { display: grid; grid-template-columns: 1fr auto; gap: 4px; padding: 12px 16px; border-bottom: 1px solid var(--sand-line); cursor: pointer; transition: background .12s; }
+.ride-row:hover { background: #faf6ef; }
+.ride-row.is-active { background: #efe7d8; }
+.ride-row .rr-name { font-weight: 600; font-size: 14px; }
+.ride-row .rr-meta { font-size: 12px; color: #8a8072; }
+.ride-row .rr-dist { font-family: var(--f-mono); font-size: 13px; }
+.ride-row .sport-tag { font-size: 10.5px; font-weight: 700; letter-spacing: .04em; padding: 1px 6px; border-radius: 4px; }
+.tag-road { background: rgba(88,133,95,.16); color: var(--pine-deep); }
+.tag-mtb  { background: rgba(224,136,47,.18); color: #b96d1d; }
+.note-dot { color: var(--tan); }
+
+.editor { background: #fff; border: 1px solid var(--sand-line); border-radius: var(--r); padding: 22px; box-shadow: var(--shadow); }
+.editor-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; margin-bottom: 18px; }
+.editor-head h2 { font-family: var(--f-display); font-size: 19px; margin: 0 0 4px; }
+.editor-head .sub { font-size: 13px; color: #8a8072; font-family: var(--f-mono); }
+
+.field { margin-bottom: 16px; }
+.field label { display: block; font-size: 12px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: #6f665a; margin-bottom: 6px; }
+.input, .textarea {
+  width: 100%; font-family: var(--f-body); font-size: 14px; color: var(--ink);
+  border: 1px solid var(--sand-line); border-radius: var(--r-sm); padding: 10px 12px; background: #fcfaf6;
+}
+.input:focus, .textarea:focus { outline: 2px solid var(--pine); outline-offset: -1px; border-color: var(--pine); }
+.textarea { resize: vertical; min-height: 220px; font-family: var(--f-mono); font-size: 13px; line-height: 1.6; }
+
+.mech-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.dual { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.preview {
+  border: 1px dashed var(--sand-line); border-radius: var(--r-sm); padding: 12px 16px;
+  background: #fcfaf6; min-height: 220px; font-size: 14px; line-height: 1.65;
+}
+.preview h1, .preview h2, .preview h3 { font-family: var(--f-display); }
+.preview code { font-family: var(--f-mono); background: #efe7d8; padding: 1px 5px; border-radius: 4px; }
+.preview-label { font-size: 11.5px; letter-spacing: .1em; text-transform: uppercase; color: #8a8072; font-weight: 600; margin-bottom: 8px; }
+
+/* ----------------------------------------------------------- misc ------ */
+.empty { text-align: center; padding: 60px 20px; color: #8a8072; }
+.empty h3 { font-family: var(--f-display); color: var(--ink); margin-bottom: 8px; }
+.banner { background: #fff; border: 1px solid var(--sand-line); border-left: 4px solid var(--tan); border-radius: var(--r-sm); padding: 14px 18px; margin-bottom: 20px; font-size: 14px; box-shadow: var(--shadow); }
+.banner.ok { border-left-color: var(--pine); }
+.steps { background: #fff; border: 1px solid var(--sand-line); border-radius: var(--r); padding: 24px 28px; box-shadow: var(--shadow); max-width: 760px; }
+.steps h3 { font-family: var(--f-display); margin-top: 0; }
+.steps ol { padding-left: 20px; line-height: 1.8; }
+.steps code { font-family: var(--f-mono); background: #efe7d8; padding: 1px 6px; border-radius: 4px; font-size: 13px; }
+.toast { position: fixed; bottom: 24px; right: 24px; background: var(--char); color: #fff; padding: 12px 18px; border-radius: var(--r-sm); box-shadow: 0 8px 28px rgba(0,0,0,.25); font-size: 14px; opacity: 0; transform: translateY(8px); transition: all .25s; pointer-events: none; }
+.toast.show { opacity: 1; transform: translateY(0); }
+
+@media (max-width: 980px) {
+  .app { grid-template-columns: 1fr; }
+  .sidebar { position: static; height: auto; flex-direction: row; align-items: center; flex-wrap: wrap; }
+  .nav { flex-direction: row; flex-wrap: wrap; }
+  .sidebar-foot { margin: 0 0 0 auto; }
+  .dash-grid { grid-template-columns: 1fr; }
+  .section-row, .journal-grid, .dual, .power-grid { grid-template-columns: 1fr; }
+  /* Let the period / sport toggles wrap onto their own lines instead of
+     overflowing and getting clipped. */
+  .topbar { flex-wrap: wrap; gap: 12px; padding: 16px 18px; }
+  .topbar-title { width: 100%; }
+  .topbar-actions { flex-wrap: wrap; width: 100%; gap: 8px; }
+  .toggle { flex-wrap: wrap; }
+  .content { padding: 20px 18px 40px; }
+  /* Sidebar no longer a fixed 232px column on mobile, so re-center the badge. */
+  .page-watermark { left: 50%; width: min(520px, 82vw); }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

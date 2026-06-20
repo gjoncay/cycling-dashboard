@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+{% block heading %}Stats Dashboard{% endblock %}
+{% block actions %}
+  <div class="toggle toggle-period" id="period-toggle">
+    <button data-period="week" class="is-active">Week</button>
+    <button data-period="month">Month</button>
+    <button data-period="year">Year</button>
+  </div>
+  <div class="toggle toggle-sport" id="sport-toggle">
+    <button data-sport="all" class="is-active">All</button>
+    <button data-sport="Ride">Road</button>
+    <button data-sport="MountainBikeRide">Mountain</button>
+  </div>
+{% endblock %}
+
+{% block watermark %}<div class="page-watermark" aria-hidden="true"></div>{% endblock %}
+
+{% block content %}
+  {% if not connected %}
+  <div class="banner">
+    Not connected to Strava yet. Head to <a href="/settings"><strong>Settings</strong></a> to link your account and sync rides.
+  </div>
+  {% endif %}
+
+  <div class="grid dash-grid">
+    <div class="card">
+      <div class="card-label">Total Mileage</div>
+      <div class="metric">
+        <div><span class="metric-value" id="m-miles">0.0</span><span class="metric-unit">mi</span></div>
+        <div class="metric-sub" id="m-miles-sub">— rides this week</div>
+      </div>
+      <div class="metric-bar"><span class="road"></span><span class="mtb"></span></div>
+    </div>
+    <div class="card">
+      <div class="card-label">Vertical Ascent</div>
+      <div class="metric">
+        <div><span class="metric-value" id="m-feet">0</span><span class="metric-unit">ft</span></div>
+        <div class="metric-sub">climbed in selected window</div>
+      </div>
+      <div class="metric-bar"><span class="road"></span><span class="mtb"></span></div>
+    </div>
+    <div class="card">
+      <div class="card-label">Training Hours</div>
+      <div class="metric">
+        <div><span class="metric-value" id="m-hours">0.0</span><span class="metric-unit">hrs</span></div>
+        <div class="metric-sub">moving time in saddle</div>
+      </div>
+      <div class="metric-bar"><span class="road"></span><span class="mtb"></span></div>
+    </div>
+  </div>
+
+  <div class="section-row">
+    <div class="card">
+      <div class="card-head">
+        <span class="card-title">Cumulative Mileage</span>
+        <span class="card-label">12 mo</span>
+      </div>
+      <div class="chart-wrap"><canvas id="chart-miles"></canvas></div>
+    </div>
+    <div class="card">
+      <div class="card-head">
+        <span class="card-title">Monthly Elevation Gain</span>
+        <span class="legend-inline"><span><i class="swatch-mtb"></i>feet climbed</span></span>
+      </div>
+      <div class="chart-wrap"><canvas id="chart-elev"></canvas></div>
+    </div>
+  </div>
+
+  <div class="power-head">
+    <span class="card-title" style="font-size:17px;">Power &amp; Wattage</span>
+    <div class="toggle toggle-pwr" id="pwr-toggle">
+      <button data-pp="all" class="is-active">All time</button>
+      <button data-pp="year">Last year</button>
+      <button data-pp="month">Last month</button>
+    </div>
+  </div>
+  <div id="pwr-hint" class="banner" style="display:none;"></div>
+  <div class="grid power-grid">
+    <div class="card">
+      <div class="card-title" style="margin-bottom:14px;">Power Records</div>
+      <table class="stat-table" id="pwr-records"></table>
+    </div>
+    <div class="card">
+      <div class="card-title" style="margin-bottom:14px;">Top Power Rides</div>
+      <table class="stat-table" id="pwr-top"></table>
+    </div>
+  </div>
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+<script src="/static/js/dashboard.js"></script>
+{% endblock %}
